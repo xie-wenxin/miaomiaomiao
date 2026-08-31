@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="极简离线背单词">
+  <title>背单词</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部提示条 -->
+  <header id="topbar">
+    <div id="review-hint" class="review-hint">加载中…</div>
+    <div class="topbar-actions">
+      <button id="stats-btn" class="ghost-btn" type="button">统计</button>
+      <button id="pool-btn" class="ghost-btn" type="button">毕业池</button>
+    </div>
+  </header>
+
+  <!-- 卡片区 -->
+  <main id="card-area">
+    <div id="card" class="card">
+      <div class="card-body">
+        <div id="word-text" class="word-text"></div>
+      </div>
+    </div>
+    <div id="empty-msg" class="empty-msg hidden"></div>
+  </main>
+
+  <!-- 详情页覆盖层 -->
+  <div id="detail-overlay" class="overlay hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="detail-word" id="d-word"></div>
+          <div class="detail-phonetic" id="d-phonetic"></div>
+        </div>
+        <button id="detail-close" class="ghost-btn" type="button">收起</button>
+      </div>
+      <div class="sheet-scroll">
+        <div class="detail-meaning" id="d-meaning"></div>
+        <div class="section" id="d-related-section">
+          <div class="section-title">关联词</div>
+          <div id="d-related" class="related-chips"></div>
+        </div>
+        <div class="section" id="d-synonyms-section">
+          <div class="section-title">近义词</div>
+          <div id="d-synonyms" class="related-chips"></div>
+        </div>
+        <div class="section" id="d-roots-section">
+          <div class="section-title">词根词缀</div>
+          <div id="d-roots" class="roots"></div>
+          <div id="d-etymology" class="etymology"></div>
+        </div>
+        <div class="section" id="d-examples-section">
+          <div class="section-title">例句</div>
+          <ul id="d-examples" class="examples"></ul>
+        </div>
+        <div class="section" id="d-usage-section">
+          <div class="section-title">用法</div>
+          <div id="d-usage" class="usage"></div>
+        </div>
+        <div class="section" id="d-collocations-section">
+          <div class="section-title">固定搭配</div>
+          <ul id="d-collocations" class="collocations"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 统计页覆盖层 -->
+  <div id="stats-overlay" class="overlay hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="detail-word">统计</div>
+        <button id="stats-close" class="ghost-btn" type="button">收起</button>
+      </div>
+      <div class="sheet-scroll">
+        <div class="stat-grid">
+          <div class="stat-cell"><div class="stat-num" id="st-groups">0</div><div class="stat-label">已完成组</div></div>
+          <div class="stat-cell"><div class="stat-num" id="st-graduated">0</div><div class="stat-label">已毕业词</div></div>
+          <div class="stat-cell"><div class="stat-num" id="st-learning">0</div><div class="stat-label">学习中</div></div>
+          <div class="stat-cell"><div class="stat-num" id="st-new">0</div><div class="stat-label">未学新词</div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">近 7 天学习量</div>
+          <div id="st-daily" class="daily"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
