@@ -1,4 +1,4 @@
-/* ui.js —— 渲染：卡片、详情页、统计页、顶部提示、滑动动画 */
+/* ui.js —— 渲染：卡片、词根视图、详情页、统计页、顶部提示、动画 */
 
 import { overview } from './deck.js';
 import { getOverview, getDaily7 } from './stats.js';
@@ -21,6 +21,9 @@ const els = {
   dRelated: $('d-related'),
   dSynonymsSection: $('d-synonyms-section'),
   dSynonyms: $('d-synonyms'),
+  dWikSection: $('d-wik-section'),
+  dWikEtymology: $('d-wik-etymology'),
+  dWikExamples: $('d-wik-examples'),
   dExamplesSection: $('d-examples-section'),
   dExamples: $('d-examples'),
   dUsageSection: $('d-usage-section'),
@@ -32,7 +35,12 @@ const els = {
   stGraduated: $('st-graduated'),
   stLearning: $('st-learning'),
   stNew: $('st-new'),
-  stDaily: $('st-daily')
+  stDaily: $('st-daily'),
+  rootOverlay: $('root-overlay'),
+  rootTitle: $('root-title'),
+  rootMeaning: $('root-meaning'),
+  rootNote: $('root-note'),
+  rootWords: $('root-words')
 };
 
 export function cardEl() { return els.card; }
@@ -61,15 +69,29 @@ function formatDue(ts) {
   return `${d.getMonth() + 1}/${d.getDate()} ${hm}`;
 }
 
+// 渲染卡片（从下方滑入）
 export function renderCard(word) {
   els.cardBody.innerHTML = `<div class="word-text">${esc(word.word)}</div>`;
-
-  // 复位卡片 + 从下方轻滑入
   els.card.classList.remove('flying-good', 'flying-again');
   els.card.style.display = '';
   els.emptyMsg.classList.add('hidden');
   els.card.style.transition = 'none';
   els.card.style.transform = 'translateY(46px)';
+  els.card.style.opacity = '0';
+  void els.card.offsetHeight;
+  els.card.style.transition = 'transform .26s ease, opacity .26s ease';
+  els.card.style.transform = 'translateY(0)';
+  els.card.style.opacity = '1';
+}
+
+// 渲染回退卡片（从上方滑入，表示"返回上一个"）
+export function renderCardBack(word) {
+  els.cardBody.innerHTML = `<div class="word-text">${esc(word.word)}</div>`;
+  els.card.classList.remove('flying-good', 'flying-again');
+  els.card.style.display = '';
+  els.emptyMsg.classList.add('hidden');
+  els.card.style.transition = 'none';
+  els.card.style.transform = 'translateY(-46px)';
   els.card.style.opacity = '0';
   void els.card.offsetHeight;
   els.card.style.transition = 'transform .26s ease, opacity .26s ease';
@@ -84,14 +106,38 @@ export function renderEmpty(msg, btnText, onBtn) {
   if (btnText && onBtn) els.emptyMsg.querySelector('button').addEventListener('click', onBtn);
 }
 
+// 词根思维导图视图
+export function showRoot(root, currentWord) {
+  if (!root) {
+    els.rootTitle.textContent = currentWord || '';
+    els.rootMeaning.textContent = '该词暂无词根收录';
+    els.rootNote.textContent = '';
+    els.rootWords.innerHTML = '';
+  } else {
+    els.rootTitle.textContent = root.root;
+    els.rootMeaning.textContent = root.meaning || '';
+    els.rootNote.textContent = root.note || '';
+    const cur = (currentWord || '').toLowerCase();
+    els.rootWords.innerHTML = (root.words || []).map((w) => {
+      const isCur = w.word.toLowerCase() === cur;
+      return `<div class="rootword-chip${isCur ? ' current' : ''}">` +
+        `<span class="rw">${esc(w.word)}</span>` +
+        `<span class="rm">${esc(w.meaning || '')}</span></div>`;
+    }).join('');
+  }
+  els.rootOverlay.classList.remove('hidden');
+}
+
+export function hideRoot() { els.rootOverlay.classList.add('hidden'); }
+
 // 详情页
-export function showDetail(word) {
+export function showDetail(word, wiki) {
   if (!word) return;
   els.dWord.textContent = word.word;
   els.dPhonetic.textContent = word.phonetic || '';
   els.dMeaning.textContent = word.meaning || '';
 
-  // 关联词（拼写/构词相关，帮助记忆）
+  // 关联词
   if (word.related && word.related.length) {
     els.dRelatedSection.classList.remove('hidden');
     els.dRelated.innerHTML = word.related
@@ -109,6 +155,15 @@ export function showDetail(word) {
       .join('');
   } else {
     els.dSynonymsSection.classList.add('hidden');
+  }
+
+  // wiktionary 词源 + 例句（英文）
+  if (wiki && (wiki.etymology || (wiki.examples && wiki.examples.length))) {
+    els.dWikSection.classList.remove('hidden');
+    els.dWikEtymology.textContent = wiki.etymology || '';
+    els.dWikExamples.innerHTML = (wiki.examples || []).map((e) => `<li>${esc(e)}</li>`).join('');
+  } else {
+    els.dWikSection.classList.add('hidden');
   }
 
   // 词根词缀（有内容才显示）
@@ -177,20 +232,25 @@ export function showStats(words) {
 
 export function hideStats() { els.statsOverlay.classList.add('hidden'); }
 
-// 卡片飞出动画
+// 卡片飞出动画：up=上划(认识)、right=右划(不认识)
 export function flyCard(dir, onDone) {
   const el = els.card;
   const w = window.innerWidth;
   const h = window.innerHeight;
   el.style.transition = 'transform .28s ease, opacity .28s ease';
-  if (dir === 'good') {
-    el.style.transform = `translateY(${h}px) rotate(8deg)`;
+  if (dir === 'up') {
+    el.style.transform = `translateY(-${h}px) rotate(-6deg)`;
   } else {
     el.style.transform = `translateX(${w}px) rotate(16deg)`;
   }
   el.style.opacity = '0';
   setTimeout(() => { onDone && onDone(); }, 300);
 }
+
+// 详情页/词根视图：点任意处收起
+els.detailOverlay.addEventListener('click', () => hideDetail());
+els.rootOverlay.addEventListener('click', () => hideRoot());
+els.statsOverlay.addEventListener('click', (e) => { if (e.target === els.statsOverlay) hideStats(); });
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) =>

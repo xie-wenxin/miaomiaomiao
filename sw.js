@@ -3,7 +3,7 @@
  * - 词库 data/words.json：network-first，联网时优先取最新（便于更新词库），离线时回退缓存
  * - 改动任何静态资源后请 bump CACHE 版本号，以强制客户端刷新缓存
  */
-const CACHE = 'vocab-v7';
+const CACHE = 'vocab-v8';
 
 const ASSETS = [
   './',
@@ -17,6 +17,8 @@ const ASSETS = [
   './js/ui.js',
   './js/stats.js',
   './data/words.json',
+  './data/roots.json',
+  './data/wiktionary.json',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -1,16 +1,21 @@
 :root {
+  --accent: #5fc7a0;
+  --good: #5fc7a0;
+  --again: #f79dbd;
+  --radius: 18px;
   --bg: #fff0f5;
   --bg-2: #fff7f9;
   --card: #ffffff;
   --card-2: #ffe7ee;
   --text: #4f3f48;
   --text-dim: #b58a9b;
-  --accent: #5fc7a0;
-  --good: #5fc7a0;
-  --again: #f79dbd;
   --line: #f8dde5;
-  --radius: 18px;
 }
+:root[data-theme='yellow'] { --bg:#fffbe6; --bg-2:#fffdf2; --card:#ffffff; --card-2:#fff3cd; --text:#4d4633; --text-dim:#a89a6d; --line:#f0e6c0; }
+:root[data-theme='green']  { --bg:#eefaf2; --bg-2:#f6fcf8; --card:#ffffff; --card-2:#e0f5e6; --text:#3d4a40; --text-dim:#8aa392; --line:#d8ecdd; }
+:root[data-theme='purple'] { --bg:#f5f0fb; --bg-2:#faf7fd; --card:#ffffff; --card-2:#ece2f7; --text:#463f52; --text-dim:#9c8fb0; --line:#e6dcf2; }
+:root[data-theme='blue']   { --bg:#eff6fc; --bg-2:#f7fbfe; --card:#ffffff; --card-2:#e0eef8; --text:#3d4752; --text-dim:#8fa4b4; --line:#d9e7f2; }
+:root[data-theme='white']  { --bg:#ffffff; --bg-2:#fafafa; --card:#ffffff; --card-2:#f2f2f2; --text:#4a4a4a; --text-dim:#9a9a9a; --line:#e8e8e8; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -246,5 +251,46 @@ body {
 .daily-row .d-label { color: var(--text-dim); width: 72px; }
 .daily-row .d-count { color: var(--text); font-weight: 600; }
 .daily-track { flex: 1; margin: 0 12px; background: var(--line); border-radius: 999px; height: 8px; overflow: hidden; }
+
+/* 词根思维导图视图 */
+.root-sheet { padding-bottom: 30px; }
+.root-center {
+  text-align: center;
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.root-title {
+  font-size: 40px;
+  font-weight: 800;
+  color: #e8862d;
+  letter-spacing: 1px;
+}
+.root-meaning { font-size: 16px; color: #e8862d; margin-top: 6px; }
+.root-note { font-size: 13px; color: var(--text-dim); margin-top: 8px; line-height: 1.6; }
+.root-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px 24px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.rootword-chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+}
+.rootword-chip .rw { font-weight: 700; color: #4a90d9; font-size: 15px; }
+.rootword-chip .rm { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+.rootword-chip.current {
+  border-color: #e8862d;
+  background: #fff6ec;
+  box-shadow: inset 0 0 0 2px #e8862d;
+}
 
 .hidden { display: none !important; }

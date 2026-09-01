@@ -39,7 +39,6 @@
           <div class="detail-word" id="d-word"></div>
           <div class="detail-phonetic" id="d-phonetic"></div>
         </div>
-        <button id="detail-close" class="ghost-btn" type="button">收起</button>
       </div>
       <div class="sheet-scroll">
         <div class="detail-meaning" id="d-meaning"></div>
@@ -50,6 +49,12 @@
         <div class="section" id="d-synonyms-section">
           <div class="section-title">近义词</div>
           <div id="d-synonyms" class="related-chips"></div>
+        </div>
+        <div class="section" id="d-wik-section">
+          <div class="section-title">词源</div>
+          <div id="d-wik-etymology" class="etymology"></div>
+          <div class="section-title" style="margin-top:12px">例句</div>
+          <ul id="d-wik-examples" class="examples"></ul>
         </div>
         <div class="section" id="d-roots-section">
           <div class="section-title">词根词缀</div>
@@ -91,6 +96,18 @@
           <div id="st-daily" class="daily"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 词根思维导图覆盖层 -->
+  <div id="root-overlay" class="overlay hidden">
+    <div class="sheet root-sheet">
+      <div class="root-center">
+        <div class="root-title" id="root-title"></div>
+        <div class="root-meaning" id="root-meaning"></div>
+        <div class="root-note" id="root-note"></div>
+      </div>
+      <div class="root-words" id="root-words"></div>
     </div>
   </div>
 
